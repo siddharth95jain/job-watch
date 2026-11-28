@@ -1,4 +1,4 @@
-name: Zalando job watch
+name: Job watch
 
 on:
   schedule:
@@ -24,12 +24,13 @@ jobs:
       - run: pip install requests beautifulsoup4
 
       - name: Check for new jobs
-        run: python zalando_watch.py
+        run: python job_watch.py
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
       - name: Save seen jobs
+        if: always()          # save even if one company failed
         run: |
           git config user.name "job-watch-bot"
           git config user.email "bot@users.noreply.github.com"
